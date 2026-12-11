@@ -1,0 +1,14 @@
+# Multi-gigabyte generated exports are distributed as release archives.
+data/geojson/
+data/csv/
+logs/
+
+# Local Python and packaging artifacts.
+__pycache__/
+*.py[cod]
+*.partial
+*.repair
+*.tmp
+*.zip
+*.z[0-9][0-9]
+.DS_Store

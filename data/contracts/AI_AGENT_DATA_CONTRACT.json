@@ -1,0 +1,38 @@
+{
+  "contract_version": "1.0.0",
+  "title": "BerlinGIS AI Agent and Interoperability Contract",
+  "purpose": "Rules for reproducible retrieval, spatial use, and game/3D derivation from the Berlin public-source snapshot.",
+  "coordinate_reference_system": "EPSG:4326 / OGC:CRS84",
+  "metric_crs": "EPSG:25833",
+  "geometry_rule": "Use GeoJSON for spatial operations and rendering. CSV geometry_geojson also contains complete geometry; anchor fields are not geometry substitutes.",
+  "provenance_rule": "Every result must retain dataset_id, publisher, source_endpoint, source_type_name, retrieved_utc, source_vintage, filters, and transformations.",
+  "identifier_rule": "Preserve source_feature_id and original source keys. feature_id is derived by this package.",
+  "temporal_rule": "Do not describe 2014–2015 road-survey features as current conditions. Keep current network, historical survey, planning, and derived estimate layers distinct.",
+  "planning_rule": "bicycle_network_plan is conceptual; use existence/status fields and never render every planned segment as existing infrastructure.",
+  "unknown_value_rule": "Empty values mean unknown/not supplied. Do not convert them to zero, false, absence, compliance, or good condition.",
+  "measurement_rule": "Use EPSG:25833 or another suitable projected CRS for lengths, areas, buffers, mesh generation, and placement. bearing_deg is only a summary line bearing.",
+  "surface_rule": "surface_material_code is a raw source material code, not a pavement-condition score. No citywide condition rating is included.",
+  "orientation_rule": "Do not invent sign facing or marking-pictogram rotation. Missing orientation remains unknown.",
+  "height_rule": "height_m is published numeric height only. Building-height or terrain estimates must be separately labeled with assumptions and sources.",
+  "tile_rule": "tile_1km and tile_5km use the feature anchor. Geometries may cross tile boundaries; query neighboring tiles.",
+  "geometry_quality_rule": "Source geometries are preserved without repair. Consult geometry_valid_source and quality_report.csv before mesh generation.",
+  "spatial_join_rule": "Spatial overlap alone does not establish legal, maintenance, ownership, asset-identity, or network-connectivity relationships.",
+  "safety_rule": "Do not use this package alone for signal control, dispatch, enforcement, utility locating, construction staking, permitting, engineering design, real-time routing, or other safety-critical decisions.",
+  "required_response_fields": [
+    "dataset_id",
+    "publisher",
+    "source_endpoint",
+    "retrieved_utc",
+    "source_vintage",
+    "spatial_filter_or_query",
+    "limitations"
+  ],
+  "agent_workflow": [
+    "Read dataset_catalog.csv and select the smallest appropriate authoritative layer.",
+    "Check source_vintage, license, description, and quality_report.csv.",
+    "Use complete geometry and preserve original identifiers and source fields.",
+    "Label every derived measurement, estimate, artistic material mapping, and generated mesh as derived.",
+    "Return provenance and limitations with the result.",
+    "Consult the responsible publisher where currentness, legal status, engineering precision, or safety is material."
+  ]
+}
